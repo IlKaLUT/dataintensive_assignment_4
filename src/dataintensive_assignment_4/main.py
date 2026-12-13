@@ -44,18 +44,17 @@ def search():
     dbs = pick_dbs()
     if not dbs:
         return
-    field = input("Field to search [Transaction_ID]: ") or "Transaction_ID"
-    value = input("Value: ")
+    value = input("Transaction ID: ")
     if "sql" in dbs:
         with sqlite3.connect("sqldb.db") as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute(f'SELECT * FROM Sales_transactions_2022_2025 WHERE "{field}" = ?',(value,),).fetchall()
+            rows = conn.execute('SELECT * FROM Sales_transactions_2022_2025 WHERE "Transaction_ID" = ?',(value,),).fetchall()
         print(f"--- SQL: {len(rows)} result(s) ---")
         for row in rows:
             print_record(dict(row))
     if "json" in dbs:
         with TinyDB("jsondb.json") as db:
-            results = db.search(Query()[field] == value)
+            results = db.search(Query()["Transaction_ID"] == value)
         print(f"--- JSON: {len(results)} result(s) ---")
         for record in results:
             print_record(dict(record))
