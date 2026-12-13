@@ -44,7 +44,7 @@ def search():
     dbs = pick_dbs()
     if not dbs:
         return
-    value = input("Transaction ID: ")
+    value = input("Transaction_ID: ")
     if "sql" in dbs:
         with sqlite3.connect("sqldb.db") as conn:
             conn.row_factory = sqlite3.Row
