@@ -1,0 +1,17 @@
+[project]
+name = "dataintensive-assignment-4"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ilpo Kainulainen", email = "ilpo.kainulainen@lut.fi" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+dataintensive-assignment-4 = "dataintensive_assignment_4:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
