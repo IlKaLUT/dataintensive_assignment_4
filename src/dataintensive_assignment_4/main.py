@@ -49,11 +49,8 @@ def search():
     if "sql" in dbs:
         with sqlite3.connect("sqldb.db") as conn:
             conn.row_factory = sqlite3.Row
-            rows = conn.execute(
-                f'SELECT * FROM Sales_transactions_2022_2025 WHERE "{field}" = ?',
-                (value,),
-            ).fetchall()
-        print(f"\n--- SQL: {len(rows)} result(s) ---")
+            rows = conn.execute(f'SELECT * FROM Sales_transactions_2022_2025 WHERE "{field}" = ?',(value,),).fetchall()
+        print(f"--- SQL: {len(rows)} result(s) ---")
         for row in rows:
             print_record(dict(row))
     if "json" in dbs:
@@ -73,11 +70,7 @@ def edit():
     new_value = input("New value: ")
     if "sql" in dbs:
         with sqlite3.connect("sqldb.db") as conn:
-            cursor = conn.execute(
-                f'UPDATE Sales_transactions_2022_2025 SET "{field}" = ? '
-                f'WHERE "Transaction_ID" = ?',
-                (new_value, tid),
-            )
+            cursor = conn.execute(f'UPDATE Sales_transactions_2022_2025 SET "{field}" = ? WHERE "Transaction_ID" = ?',(new_value, tid),)
         print(f"SQL: {cursor.rowcount} row(s) updated.")
     if "json" in dbs:
         with TinyDB("jsondb.json") as db:
@@ -92,18 +85,12 @@ def move():
     if direction == "1":
         with sqlite3.connect("sqldb.db") as conn:
             conn.row_factory = sqlite3.Row
-            row = conn.execute(
-                'SELECT * FROM Sales_transactions_2022_2025 WHERE "Transaction_ID" = ?',
-                (tid,),
-            ).fetchone()
+            row = conn.execute('SELECT * FROM Sales_transactions_2022_2025 WHERE "Transaction_ID" = ?',(tid,),).fetchone()
             if row is None:
                 print("Record not found in SQL.")
                 return
             record = dict(row)
-            conn.execute(
-                'DELETE FROM Sales_transactions_2022_2025 WHERE "Transaction_ID" = ?',
-                (tid,),
-            )
+            conn.execute('DELETE FROM Sales_transactions_2022_2025 WHERE "Transaction_ID" = ?',(tid,),)
         with TinyDB("jsondb.json") as db:
             db.insert(record)
         print("Record moved SQL -> JSON.")
@@ -119,11 +106,7 @@ def move():
         names = ", ".join(f'"{c}"' for c in columns)
         placeholders = ", ".join("?" * len(columns))
         with sqlite3.connect("sqldb.db") as conn:
-            conn.execute(
-                f"INSERT INTO Sales_transactions_2022_2025 ({names}) "
-                f"VALUES ({placeholders})",
-                [record[c] for c in columns],
-            )
+            conn.execute(f"INSERT INTO Sales_transactions_2022_2025 ({names}) VALUES ({placeholders})",[record[c] for c in columns],)
         print("Record moved JSON -> SQL.")
     else:
         print("Invalid direction.")
